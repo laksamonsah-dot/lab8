@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}จองโต๊ะอาหาร{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="bg-dark text-warning text-center py-4">
+                <h3 class="mb-0 fw-bold">แบบฟอร์มจองโต๊ะ</h3>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form action="/form/" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">ชื่อ-นามสกุล</label>
+                        <input type="text" class="form-control" placeholder="ระบุชื่อผู้จอง" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">จำนวนท่าน</label>
+                        <input type="number" class="form-control" placeholder="ระบุจำนวนที่นั่ง" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">เบอร์โทรศัพท์</label>
+                        <input type="text" class="form-control" placeholder="08x-xxx-xxxx" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 py-3 fw-bold">ยืนยันการจอง</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
